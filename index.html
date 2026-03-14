@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprendizado Dr</title>
+
+<style>
+html{ scroll-behavior:smooth; }
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#ffffff;
+    color:#000;
+}
+
+/* HEADER */
+header{
+    background:#0d6efd;
+    color:#fff;
+    padding:18px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+/* MENU */
+.menu{
+    position:absolute;
+    right:15px;
+    top:18px;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.dropdown{
+    display:none;
+    position:absolute;
+    right:15px;
+    top:55px;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    overflow:hidden;
+}
+
+.dropdown a{
+    display:block;
+    padding:14px;
+    color:#000;
+    text-decoration:none;
+}
+
+.dropdown a:hover{ background:#f1f1f1; }
+
+/* SEÇÕES */
+.section{
+    margin:18px;
+    padding:18px;
+    border-radius:16px;
+    background:#f8f9fa;
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+    animation:fadeUp .5s ease;
+    position:relative;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.section h2{
+    color:#0d6efd;
+    margin-top:0;
+}
+
+/* PREÇO */
+.price{
+    position:absolute;
+    top:18px;
+    right:18px;
+    background:#0d6efd;
+    color:#fff;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+/* BOTÕES */
+.btn{
+    display:block;
+    margin-top:14px;
+    padding:15px;
+    background:#0d6efd;
+    color:#fff;
+    text-align:center;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:scale(1.03);
+    box-shadow:0 6px 15px rgba(13,110,253,.35);
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:30px;
+    color:#666;
+    font-size:14px;
+}
+
+/* ===== IA ===== */
+#iaPage{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#fff;
+    z-index:999;
+    flex-direction:column;
+}
+
+#iaHeader{
+    background:#0d6efd;
+    color:#fff;
+    padding:16px;
+    text-align:center;
+    position:relative;
+}
+
+#iaMenu{
+    position:absolute;
+    right:15px;
+    top:16px;
+    font-size:22px;
+    cursor:pointer;
+}
+
+#iaDropdown{
+    display:none;
+    position:absolute;
+    right:15px;
+    top:55px;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+#iaDropdown div{
+    padding:14px;
+    cursor:pointer;
+}
+
+#iaDropdown div:hover{background:#f1f1f1;}
+
+#quickBtns{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:10px;
+    background:#eef2f7;
+}
+
+.quick{
+    padding:8px 12px;
+    background:#0d6efd;
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    cursor:pointer;
+}
+
+#iaMessages{
+    flex:1;
+    padding:14px;
+    overflow:auto;
+    background:#f4f6f8;
+}
+
+.msg{
+    margin-bottom:10px;
+    padding:10px;
+    border-radius:10px;
+    max-width:85%;
+}
+
+.user{
+    background:#0d6efd;
+    color:#fff;
+    margin-left:auto;
+}
+
+.bot{
+    background:#fff;
+    border:1px solid #ddd;
+}
+
+#iaInput{
+    display:flex;
+    padding:10px;
+    border-top:1px solid #ddd;
+}
+
+#iaInput input{
+    flex:1;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+#iaInput button{
+    margin-left:8px;
+    padding:12px 16px;
+    background:#0d6efd;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Aprendizado Dr</h2>
+<div class="menu" onclick="toggleMenu()">⋮</div>
+
+<div class="dropdown" id="menu">
+<a href="https://wa.me/258861987844">Mais opções</a>
+<a href="https://wa.me/258861987844?text=Olá quero comprar os serviços">Comprar serviços</a>
+<a href="#" onclick="openIA()">IA</a>
+</div>
+</header>
+
+<!-- HOME -->
+<div id="home">
+
+<!-- OPÇÃO 1 -->
+<div class="section">
+<div class="price">280 MT</div>
+<h2>Aluguel de Bots & Marketing</h2>
+<p>
+• Hospedagem de bots<br>
+• Bots para WhatsApp<br>
+• Marketing digital<br>
+• Negócios online<br>
+• Divulgação automática
+</p>
+<a class="btn" href="https://wa.me/258861987844">Entrar</a>
+</div>
+
+<!-- OPÇÃO 2 -->
+<div class="section">
+<div class="price">490 MT</div>
+<h2>Programação & Hacker</h2>
+<p>
+<b>Programação:</b><br>
+• Criar aplicativos<br>
+• Criar sites<br>
+• Criar bots<br>
+• Criar vídeos realistas com IA<br><br>
+<b>Hacker:</b><br>
+• Hackear dinheiro de jogos<br>
+• Hackear falas do jogo<br>
+• Trocar papel de parede do app<br>
+• Mudar nome do app
+</p>
+<a class="btn" href="https://wa.me/258861987844">Entrar</a>
+</div>
+
+<!-- OPÇÃO 3 -->
+<div class="section">
+<div class="price">200 MT</div>
+<h2>Marketing Avançado</h2>
+<p>
+• Como ter muito marketing<br>
+• Divulgação profissional<br>
+• Estratégias de vendas<br>
+• Marketing automático
+</p>
+<a class="btn" href="https://wa.me/258861987844">Entrar</a>
+</div>
+
+<!-- VPN -->
+<div class="section">
+<h2>VPN & Internet Ilimitada 💙</h2>
+<a class="btn" href="https://play.google.com/store/apps/details?id=net.darktunnel.app">Dark Tunnel 📲</a>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.evozi.injector">HTTP Injector 📲</a>
+<a class="btn" href="https://play.google.com/store/apps/details?id=xyz.easypro.httpcustom">HTTP Custom 📲</a>
+<a class="btn" href="https://wa.me/258861987844">Comprar VPN</a>
+</div>
+
+<!-- GRUPOS -->
+<div class="section">
+<h2>Entrar nos Grupos WhatsApp</h2>
+<a class="btn" href="https://chat.whatsapp.com/HNKYmWJAynm3tG6a93s4t2?mode=gi_t">Grupo 1</a>
+<a class="btn" href="https://chat.whatsapp.com/EqbxmQ2YvF07WpJb1RLfFX?mode=gi_t">Grupo 2</a>
+<a class="btn" href="https://chat.whatsapp.com/DDTHyN0jJUs5GV98y11t1p">Grupo 3</a>
+</div>
+
+<div class="footer">© Aprendizado Dr</div>
+</div>
+
+<!-- NOVA IA -->
+<div id="iaPage">
+  <div id="iaHeader">
+    IA Aprendizado Dr 🧠
+    <span id="iaMenu" onclick="toggleIaMenu()">⋮</span>
+    <div id="iaDropdown">
+      <div onclick="alert('IA educacional sobre tecnologia, bots, VPN e programação')">Mais informações</div>
+      <div onclick="closeIA()">Voltar</div>
+      <div onclick="window.location.href='https://wa.me/258861987844'">Contato</div>
+    </div>
+  </div>
+
+  <!-- BOTÕES RÁPIDOS -->
+  <div id="quickBtns">
+    <div class="quick" onclick="quick('Programação')">Programação</div>
+    <div class="quick" onclick="quick('Hacker')">Hacker</div>
+    <div class="quick" onclick="quick('Como recuperar conta Google')">Recuperar conta Google</div>
+    <div class="quick" onclick="quick('O que é bot')">O que é bot</div>
+    <div class="quick" onclick="quick('O que é hacker')">O que é hacker</div>
+    <div class="quick" onclick="quick('Como o dono Dário criou este site')">Como o dono criou</div>
+    <div class="quick" onclick="quick('Como posso acessar o dono')">Como acessar o dono</div>
+  </div>
+
+  <div id="iaMessages"></div>
+
+  <div id="iaInput">
+    <input id="userText" placeholder="Digite sua pergunta">
+    <button onclick="sendIA()">Enviar</button>
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+    const menu=document.getElementById("menu");
+    menu.style.display=menu.style.display==="block"?"none":"block";
+}
+
+function openIA(){
+    document.getElementById("home").style.display="none";
+    document.getElementById("iaPage").style.display="flex";
+    document.getElementById("menu").style.display="none";
+}
+
+function closeIA(){
+    document.getElementById("iaPage").style.display="none";
+    document.getElementById("home").style.display="block";
+}
+
+function toggleIaMenu(){
+    const m=document.getElementById("iaDropdown");
+    m.style.display=m.style.display==="block"?"none":"block";
+}
+
+// Função da IA
+function respostaIA(msg){
+    msg = msg.toLowerCase();
+    if(msg.includes("programação")) return "Programação permite criar sites, aplicativos, bots e sistemas digitais.";
+    if(msg.includes("bot")) return "Bot é um sistema automático que executa tarefas sem intervenção humana.";
+    if(msg.includes("hacker")) return "Hacker ético estuda segurança digital para proteger sistemas.";
+    if(msg.includes("vpn")) return "VPN cria uma conexão segura e privada na internet.";
+    if(msg.includes("recuperar")) return "Para recuperar conta Google use a opção 'Esqueci a senha'.";
+    if(msg.includes("como o dono")) return "O dono Dário definiu essa resposta confidencial.";
+    if(msg.includes("acessar o dono")) return "Clique em entrar em qualquer plano para falar com ele.";
+    return "Sou a IA do Aprendizado Dr. Pergunte sobre tecnologia, bots, VPN ou programação.";
+}
+
+function enviar(msg){
+    const chat = document.getElementById("iaMessages");
+    chat.innerHTML += `<div class="msg user">${msg}</div>`;
+    setTimeout(()=>{
+        chat.innerHTML += `<div class="msg bot">${respostaIA(msg)}</div>`;
+        chat.scrollTop = chat.scrollHeight;
+    },600);
+}
+
+function sendIA(){
+    const input = document.getElementById("userText");
+    if(!input.value.trim()) return;
+    enviar(input.value);
+    input.value="";
+}
+
+function quick(msg){
+    enviar(msg);
+}
+</script>
+
+</body>
+</html>
